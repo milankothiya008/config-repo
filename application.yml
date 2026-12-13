@@ -14,3 +14,15 @@ eureka:
   client:
     service-url:
       defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+
+# Spring Cloud Bus: every service listens on RabbitMQ for refresh events
+spring:
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+
+# POST /actuator/busrefresh refreshes all instances manually
+management:
+  endpoints:
+    web:
+      exposure:
+        include: busrefresh,refresh,health
