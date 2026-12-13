@@ -7,3 +7,10 @@ app:
 logging:
   level:
     root: INFO
+
+# Shared by every service. EUREKA_URL is resolved by each service at startup,
+# so Docker/other environments set it without changing this file.
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
