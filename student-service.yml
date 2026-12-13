@@ -6,4 +6,4 @@ spring:
     name: student-service
 
 app:
-  message: Hello Student Service from Config Server!
+  message: Hello Student Service from Config and rsbbitmq Server!
